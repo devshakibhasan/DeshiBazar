@@ -1,0 +1,459 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-emerald-950: #022c22;
+    --color-deshi-primary: #065f46;
+    --color-deshi-accent: #d97706;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+
+    body {
+        background-color: #f8fafc;
+        color: #0f172a;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+        outline: 2px solid #059669;
+        outline-offset: 2px;
+    }
+
+    input:user-invalid,
+    select:user-invalid,
+    textarea:user-invalid {
+        border-color: #e11d48;
+    }
+}
+
+/* Announcement ticker with accessible pause toggle */
+@keyframes marquee-scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 3rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .marquee-track[data-running='true'] {
+        animation: marquee-scroll 28s linear infinite;
+    }
+}
+
+/* Floating hero showcase cards */
+@keyframes float-gentle {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes hero-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .animate-float-slow {
+        animation: float-gentle 5s ease-in-out infinite;
+    }
+
+    .animate-float-delayed {
+        animation: float-gentle 6s ease-in-out 1.2s infinite;
+    }
+
+    .hero-enter {
+        animation: hero-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .stagger-1 {
+        animation-delay: 80ms;
+    }
+
+    .stagger-2 {
+        animation-delay: 160ms;
+    }
+
+    .stagger-3 {
+        animation-delay: 240ms;
+    }
+
+    .page-fade {
+        animation: hero-fade-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+
+/* Scroll-driven reveal animations with IntersectionObserver fallback */
+@keyframes reveal-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        .reveal-card {
+            animation: reveal-up auto cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 28%;
+        }
+    }
+
+    @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+        .reveal-card {
+            opacity: 0;
+            transform: translateY(20px);
+            transition:
+                opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+/* Native top-layer slide-over Cart Drawer */
+.CartDrawer {
+    inset: 0;
+    margin: 0;
+    margin-inline-start: auto;
+    padding: 0;
+    border: 0;
+    width: min(26rem, 100dvw);
+    max-width: 100dvw;
+    height: 100dvh;
+    max-height: 100dvh;
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: -12px 0 40px rgb(2 44 34 / 0.18);
+    transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s ease,
+        display 0.32s,
+        overlay 0.32s;
+    transition-behavior: allow-discrete;
+    transform: translateX(100%);
+    opacity: 0;
+}
+
+.CartDrawer[open] {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+@starting-style {
+    .CartDrawer[open] {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+.CartDrawer::backdrop {
+    background: rgb(2 44 34 / 0.52);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition:
+        opacity 0.28s ease,
+        display 0.32s,
+        overlay 0.32s;
+    transition-behavior: allow-discrete;
+}
+
+.CartDrawer[open]::backdrop {
+    opacity: 1;
+}
+
+@starting-style {
+    .CartDrawer[open]::backdrop {
+        opacity: 0;
+    }
+}
+
+/* Native Swipeable Mobile Navigation Drawer (Modern Web Guidance) */
+.NavDrawer {
+    --drawer-width: min(20rem, 82dvw, 100dvw - 24px);
+    --drawer-backdrop: 0;
+    inset: 0;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    overflow: visible;
+}
+
+.NavDrawer::backdrop {
+    background: #022c22;
+    opacity: calc(var(--drawer-backdrop) * 0.65);
+}
+
+.NavDrawer-scroller {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--drawer-width) 100%;
+    overflow-x: scroll;
+    overscroll-behavior: none;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .NavDrawer-scroller {
+        scroll-behavior: smooth;
+    }
+}
+
+.NavDrawer-scroller::after {
+    content: '';
+    scroll-snap-align: end;
+    scroll-initial-target: nearest;
+}
+
+.NavDrawer-sheet {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100svh;
+    background: #022c22;
+    color: #ffffff;
+    overflow-y: auto;
+    scroll-snap-align: start;
+    scrollbar-width: none;
+}
+
+@supports (animation-timeline: scroll()) {
+    .NavDrawer {
+        timeline-scope: --nav-drawer-fade;
+        animation: fade-nav-backdrop linear both;
+        animation-timeline: --nav-drawer-fade;
+    }
+
+    .NavDrawer-scroller {
+        scroll-timeline: --nav-drawer-fade x;
+    }
+
+    @property --drawer-backdrop {
+        syntax: '<number>';
+        inherits: true;
+        initial-value: 0;
+    }
+
+    @keyframes fade-nav-backdrop {
+        0% {
+            --drawer-backdrop: 1;
+        }
+        100% {
+            --drawer-backdrop: 0;
+        }
+    }
+}
+
+/* Responsive Admin & Order Tables using Container Queries */
+.table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    container-type: inline-size;
+}
+
+.responsive-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.responsive-table thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+}
+
+@container (width < 640px) {
+    .responsive-table,
+    .responsive-table thead,
+    .responsive-table tbody,
+    .responsive-table tr,
+    .responsive-table th,
+    .responsive-table td {
+        display: block;
+    }
+
+    .responsive-table thead {
+        display: none;
+    }
+
+    .responsive-table tbody tr {
+        margin-block-end: 1rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.875rem;
+        padding: 0.75rem;
+        background: #ffffff;
+    }
+
+    .responsive-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.45rem 0.25rem;
+        border-bottom: 1px solid #f1f5f9;
+        text-align: right;
+    }
+
+    .responsive-table tbody td:last-child {
+        border-bottom: 0;
+    }
+
+    .responsive-table tbody td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #475569;
+        font-size: 0.75rem;
+        text-align: left;
+    }
+}
+
+/* Toast notification */
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.toast-enter {
+    animation: toast-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Cart badge pop animation */
+@keyframes badge-pop {
+    0% {
+        transform: scale(1);
+    }
+    40% {
+        transform: scale(1.32);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.badge-pop {
+    animation: badge-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Native <dialog> Modal for Admin CRUD Edit/Create Panels */
+dialog:modal {
+    overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+.CrudModal {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    width: min(34rem, calc(100dvw - 2rem));
+    max-width: 100%;
+    max-height: calc(100dvh - 2rem);
+    border-radius: 1.5rem;
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 25px 50px -12px rgb(2 44 34 / 0.25);
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+    transition:
+        opacity 0.22s ease,
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        display 0.24s,
+        overlay 0.24s;
+    transition-behavior: allow-discrete;
+}
+
+.CrudModal[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+@starting-style {
+    .CrudModal[open] {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+}
+
+.CrudModal::backdrop {
+    background: rgb(2 44 34 / 0.55);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition:
+        opacity 0.22s ease,
+        display 0.24s,
+        overlay 0.24s;
+    transition-behavior: allow-discrete;
+}
+
+.CrudModal[open]::backdrop {
+    opacity: 1;
+}
+
+@starting-style {
+    .CrudModal[open]::backdrop {
+        opacity: 0;
+    }
+}
+

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="g_hairoil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#065f46"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <radialGradient id="glow_hairoil" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" rx="36" fill="url(#g_hairoil)"/>
+  <circle cx="300" cy="250" r="210" fill="url(#glow_hairoil)"/>
+  <circle cx="490" cy="110" r="70" fill="#a7f3d0" fill-opacity="0.12"/>
+  <circle cx="110" cy="490" r="95" fill="#ffffff" fill-opacity="0.06"/>
+  <g transform="translate(300,245)" text-anchor="middle">
+    <rect x="-92" y="-92" width="184" height="184" rx="44" fill="#ffffff" fill-opacity="0.12" stroke="#a7f3d0" stroke-opacity="0.45" stroke-width="2"/>
+    <path d="M-40 -10 L0 -46 L40 -10 L40 42 C40 48 35 53 29 53 L-29 53 C-35 53 -40 48 -40 42 Z" fill="#a7f3d0" fill-opacity="0.9"/>
+    <circle cx="0" cy="6" r="14" fill="#065f46"/>
+  </g>
+  <text x="300" y="440" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="30" letter-spacing="2">HERBAL HAIR OIL</text>
+  <text x="300" y="478" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="18" letter-spacing="0.5">Kalojira & Amloki</text>
+  <rect x="215" y="512" width="170" height="32" rx="16" fill="#ffffff" fill-opacity="0.14"/>
+  <text x="300" y="533" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="13" letter-spacing="1.5">DESHIBAZAR BD</text>
+</svg>
