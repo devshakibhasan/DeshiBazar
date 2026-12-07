@@ -181,7 +181,7 @@
                     @endforeach
                 </div>
 
-                <p class="text-[11px] text-slate-500">Inbound Courier Sync Webhook: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">POST {{ url('/api/v1/webhooks/courier') }}</code> (HMAC signed via <code class="font-mono">X-DeshiBazar-Signature</code>).</p>
+                <p class="text-[11px] text-slate-500">Inbound Courier Sync Webhook: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">POST {{ url('/api/v1/webhooks/courier') }}</code> (HMAC signed via <code class="font-mono">X-DeshBazar-Signature</code>).</p>
 
                 <button type="submit" class="rounded-xl bg-emerald-800 px-5 py-2.5 text-xs font-extrabold text-white hover:bg-emerald-900 cursor-pointer">
                     Save API &amp; Webhook Config

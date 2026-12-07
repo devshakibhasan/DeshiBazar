@@ -52,8 +52,8 @@ class WebhookService
             $response = Http::timeout(4)
                 ->withHeaders([
                     'Content-Type' => 'application/json',
-                    'X-DeshiBazar-Event' => $event,
-                    'X-DeshiBazar-Signature' => $signature,
+                    'X-DeshBazar-Event' => $event,
+                    'X-DeshBazar-Signature' => $signature,
                 ])
                 ->withBody($body, 'application/json')
                 ->post($targetUrl);

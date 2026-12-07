@@ -10,7 +10,7 @@
                 <img src="{{ \App\Models\Product::resolveImageUrl($storeSettings['invoice_logo']) }}" alt="{{ $storeSettings['store_name'] ?? 'Store Logo' }}" class="mx-auto h-12 w-auto object-contain">
             @endif
             <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-3xl animate-bounce print:hidden">✅</div>
-            <p class="text-xs font-extrabold uppercase tracking-widest text-emerald-700">{{ $storeSettings['store_name'] ?? 'DeshiBazar' }} &bull; Order Confirmed</p>
+            <p class="text-xs font-extrabold uppercase tracking-widest text-emerald-700">{{ $storeSettings['store_name'] ?? 'DeshBazar' }} &bull; Order Confirmed</p>
             <h1 class="text-3xl font-black text-slate-900">Thank You, {{ $order->customer_name }}!</h1>
             <p class="text-xs text-slate-500">
                 {{ $storeSettings['store_address'] ?? '' }}

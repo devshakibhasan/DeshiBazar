@@ -69,10 +69,10 @@ class BackupService
             }
         }
 
-        $filename = 'deshibazar-backup-'.now()->format('Ymd-His').'.json';
+        $filename = 'deshbazar-backup-'.now()->format('Ymd-His').'.json';
         $payload = json_encode([
-            'format' => 'deshibazar-backup-v1',
-            'app' => config('app.name', 'DeshiBazar'),
+            'format' => 'deshbazar-backup-v1',
+            'app' => config('app.name', 'DeshBazar'),
             'created_at' => now()->toIso8601String(),
             'tables' => $tables,
         ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
@@ -96,8 +96,8 @@ class BackupService
         }
 
         $decoded = json_decode((string) File::get($absolutePath), true);
-        if (! is_array($decoded) || ($decoded['format'] ?? '') !== 'deshibazar-backup-v1' || ! is_array($decoded['tables'] ?? null)) {
-            throw new RuntimeException('Invalid or unsupported DeshiBazar backup file format.');
+        if (! is_array($decoded) || ($decoded['format'] ?? '') !== 'deshbazar-backup-v1' || ! is_array($decoded['tables'] ?? null)) {
+            throw new RuntimeException('Invalid or unsupported DeshBazar backup file format.');
         }
 
         $restoredCounts = [];
@@ -130,7 +130,7 @@ class BackupService
     public function resolveSafePath(string $filename): ?string
     {
         $base = basename($filename);
-        if (! preg_match('/^deshibazar-backup-[A-Za-z0-9_.-]+\.json$/', $base)) {
+        if (! preg_match('/^deshbazar-backup-[A-Za-z0-9_.-]+\.json$/', $base)) {
             return null;
         }
 

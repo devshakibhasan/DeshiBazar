@@ -60,7 +60,7 @@ class TwoFactorService
         return false;
     }
 
-    public function otpauthUri(User $user, string $base32Secret, string $issuer = 'DeshiBazar Admin'): string
+    public function otpauthUri(User $user, string $base32Secret, string $issuer = 'DeshBazar Admin'): string
     {
         $label = rawurlencode($issuer.':'.$user->email);
 

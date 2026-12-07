@@ -53,7 +53,7 @@ class PaymentGatewayService
             'fail_url' => route('payment.sslcommerz.fail'),
             'cancel_url' => route('payment.sslcommerz.cancel'),
             'cus_name' => $order->customer_name,
-            'cus_email' => $order->customer_email ?: 'customer@deshibazar.com',
+            'cus_email' => $order->customer_email ?: 'customer@deshbazar.com',
             'cus_add1' => $order->shipping_address,
             'cus_city' => $order->district,
             'cus_country' => 'Bangladesh',

@@ -1,6 +1,6 @@
 @extends('layouts.store')
 
-@section('title', 'Reset Password — DeshiBazar')
+@section('title', 'Reset Password — DeshBazar')
 
 @section('content')
 <div class="max-w-md mx-auto px-4 py-14">

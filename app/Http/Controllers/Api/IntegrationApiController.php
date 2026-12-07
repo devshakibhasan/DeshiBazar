@@ -57,7 +57,7 @@ class IntegrationApiController extends Controller
     public function courierWebhook(Request $request, CourierService $courierService): JsonResponse
     {
         $secret = StoreSetting::getValue('webhook_secret');
-        $signature = (string) $request->header('X-DeshiBazar-Signature', '');
+        $signature = (string) $request->header('X-DeshBazar-Signature', '');
         $rawBody = (string) $request->getContent();
 
         if ($secret !== '' && ! hash_equals(hash_hmac('sha256', $rawBody, $secret), $signature)) {

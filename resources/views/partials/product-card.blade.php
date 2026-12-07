@@ -50,7 +50,7 @@
 
     <div class="flex flex-1 flex-col p-4 sm:p-5">
         <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-            {{ $product->category->name ?? 'DeshiBazar' }}
+            {{ $product->category->name ?? 'DeshBazar' }}
         </span>
         <h3 class="mt-1 text-base font-bold text-slate-900 line-clamp-2 group-hover:text-emerald-800 transition-colors">
             <a href="{{ route('product.show', $product->slug) }}">{{ $product->name }}</a>

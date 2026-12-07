@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Admin Panel — DeshiBazar')</title>
+    <title>@yield('title', 'Admin Panel — DeshBazar')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         /* ---------- Independent scroll shells ---------- */
@@ -69,7 +69,7 @@
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
                     <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400 text-emerald-950 font-black">দে</span>
                     <div>
-                        <span class="block font-extrabold text-white leading-none">DeshiBazar</span>
+                        <span class="block font-extrabold text-white leading-none">DeshBazar</span>
                         <span class="text-[10px] font-bold uppercase tracking-widest text-amber-300">Admin Console</span>
                     </div>
                 </a>
@@ -239,7 +239,7 @@
                 <div class="flex items-center justify-between gap-4">
                     <div>
                         <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">@yield('heading', 'Dashboard')</h1>
-                        <p class="text-xs text-slate-500">DeshiBazar Bangladesh Operations</p>
+                        <p class="text-xs text-slate-500">DeshBazar Bangladesh Operations</p>
                     </div>
 
                     <div class="flex items-center gap-2.5">

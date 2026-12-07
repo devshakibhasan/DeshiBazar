@@ -306,7 +306,7 @@ class OrderController extends Controller
     public function export(Request $request): StreamedResponse
     {
         $orders = $this->filteredQuery($request)->get();
-        $filename = 'deshibazar-orders-'.now()->format('Ymd-His').'.csv';
+        $filename = 'deshbazar-orders-'.now()->format('Ymd-His').'.csv';
 
         return response()->streamDownload(function () use ($orders): void {
             $out = fopen('php://output', 'w');

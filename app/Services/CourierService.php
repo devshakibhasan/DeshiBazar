@@ -479,7 +479,7 @@ class CourierService
             ->acceptJson()
             ->post("{$base}/merchant/api/service/new_order.php", [
                 'merOrderRef' => $order->order_number,
-                'pickMerchantName' => StoreSetting::getValue('store_name', 'DeshiBazar'),
+                'pickMerchantName' => StoreSetting::getValue('store_name', 'DeshBazar'),
                 'pickMerchantAddress' => StoreSetting::getValue('store_address', 'Dhaka'),
                 'pickMerchantThana' => 'Banani',
                 'pickMerchantDistrict' => 'Dhaka',

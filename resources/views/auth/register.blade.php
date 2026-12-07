@@ -1,12 +1,12 @@
 @extends('layouts.store')
 
-@section('title', 'Create Account — DeshiBazar')
+@section('title', 'Create Account — DeshBazar')
 
 @section('content')
 <div class="max-w-md mx-auto px-4 py-14">
     <div class="rounded-3xl border border-slate-200 bg-white p-7 sm:p-8 shadow-xl shadow-slate-900/5 space-y-6">
         <div class="text-center">
-            <h1 class="text-2xl font-black text-slate-900">Join DeshiBazar</h1>
+            <h1 class="text-2xl font-black text-slate-900">Join DeshBazar</h1>
             <p class="mt-1 text-sm text-slate-500">Fast checkout and live order tracking across Bangladesh.</p>
         </div>
 

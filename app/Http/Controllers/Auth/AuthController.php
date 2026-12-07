@@ -142,7 +142,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('account.index')->with('success', 'Welcome to DeshiBazar!');
+        return redirect()->route('account.index')->with('success', 'Welcome to DeshBazar!');
     }
 
     public function logout(Request $request): RedirectResponse

@@ -208,7 +208,7 @@ class LostCustomerController extends Controller
     public function export(Request $request): StreamedResponse
     {
         $leads = $this->filteredQuery($request)->get();
-        $filename = 'deshibazar-lost-customers-'.now()->format('Ymd-His').'.csv';
+        $filename = 'deshbazar-lost-customers-'.now()->format('Ymd-His').'.csv';
 
         return response()->streamDownload(function () use ($leads): void {
             $out = fopen('php://output', 'w');

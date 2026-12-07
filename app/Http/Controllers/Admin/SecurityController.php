@@ -167,7 +167,7 @@ class SecurityController extends Controller
     public function testWebhook(): RedirectResponse
     {
         $log = $this->webhooks->dispatch('webhook.test', [
-            'store' => StoreSetting::getValue('store_name', 'DeshiBazar'),
+            'store' => StoreSetting::getValue('store_name', 'DeshBazar'),
             'initiated_by' => Auth::user()?->name ?? 'Admin',
         ]);
 

@@ -20,7 +20,7 @@ use App\Support\BangladeshData;
 use App\Support\StaffPermissions;
 use PHPUnit\Framework\TestCase;
 
-class DeshiBazarLogicTest extends TestCase
+class DeshBazarLogicTest extends TestCase
 {
     public function test_bangladesh_divisions_cover_all_8_divisions_and_64_districts(): void
     {
@@ -392,7 +392,7 @@ class DeshiBazarLogicTest extends TestCase
         $recovery = $twoFactor->generateRecoveryCodes(8);
         $this->assertCount(8, $recovery);
 
-        $uri = $twoFactor->otpauthUri(new User(['email' => 'admin@deshibazar.com']), $secret);
+        $uri = $twoFactor->otpauthUri(new User(['email' => 'admin@deshbazar.com']), $secret);
         $qrSvg = $twoFactor->qrSvgDataUri($uri);
         $this->assertStringStartsWith('data:image/svg+xml;base64,', $qrSvg);
 

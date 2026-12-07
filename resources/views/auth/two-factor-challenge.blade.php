@@ -1,6 +1,6 @@
 @extends('layouts.store')
 
-@section('title', 'Admin Two-Factor Verification — DeshiBazar')
+@section('title', 'Admin Two-Factor Verification — DeshBazar')
 
 @section('content')
 <div class="max-w-md mx-auto px-4 py-16">

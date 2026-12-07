@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Admin Dashboard — DeshiBazar')
+@section('title', 'Admin Dashboard — DeshBazar')
 @section('heading', 'Store Overview & Analytics')
 
 @section('content')

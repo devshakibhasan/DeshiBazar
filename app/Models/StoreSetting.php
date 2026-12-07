@@ -13,14 +13,14 @@ use Illuminate\Support\Facades\Schema;
 class StoreSetting extends Model
 {
     public const DEFAULTS = [
-        'store_name' => 'DeshiBazar Bangladesh',
+        'store_name' => 'DeshBazar Bangladesh',
         'store_tagline' => 'Curated Bangladeshi Craft, Fashion & Smart Tech',
         'support_phone' => '01711-000888',
-        'support_email' => 'support@deshibazar.com',
+        'support_email' => 'support@deshbazar.com',
         'store_address' => 'House 24, Road 11, Banani, Dhaka-1213, Bangladesh',
         'whatsapp_number' => '8801711000888',
-        'facebook_url' => 'https://facebook.com/deshibazarbd',
-        'instagram_url' => 'https://instagram.com/deshibazarbd',
+        'facebook_url' => 'https://facebook.com/deshbazarbd',
+        'instagram_url' => 'https://instagram.com/deshbazarbd',
         'return_policy' => '7-day easy return or size exchange for unused items with original packaging.',
         'privacy_policy' => 'Customer phone numbers and addresses are strictly protected and used only for parcel delivery.',
         'terms_conditions' => 'Cash on Delivery, bKash, and Nagad orders are confirmed prior to courier dispatch across all 64 districts.',
@@ -28,7 +28,7 @@ class StoreSetting extends Model
         'vat_rate' => '5',
         'vat_bin' => 'BIN-004519823-0102',
         'invoice_logo' => '',
-        'invoice_footer_terms' => 'Thank you for shopping with DeshiBazar! Retain this invoice for 7-day easy exchange or warranty claims.',
+        'invoice_footer_terms' => 'Thank you for shopping with DeshBazar! Retain this invoice for 7-day easy exchange or warranty claims.',
         'currency_code' => 'BDT',
         'currency_symbol' => '৳',
         'default_locale' => 'en',

@@ -1,12 +1,12 @@
 @extends('layouts.store')
 
-@section('title', 'Track Order — DeshiBazar')
+@section('title', 'Track Order — DeshBazar')
 
 @section('content')
 <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="text-center">
         <p class="text-xs font-extrabold uppercase tracking-widest text-emerald-700">Real-Time Status</p>
-        <h1 class="mt-1 text-3xl font-black text-slate-900">Track Your DeshiBazar Order</h1>
+        <h1 class="mt-1 text-3xl font-black text-slate-900">Track Your DeshBazar Order</h1>
         <p class="mt-2 text-sm text-slate-500">Enter your order number (e.g., <span class="font-mono font-bold">DB-2026-1001</span>) to check delivery progress.</p>
     </div>
 

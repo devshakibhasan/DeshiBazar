@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'DeshiBazar — Modern Bangladesh E-Commerce')</title>
+    <title>@yield('title', 'DeshBazar — Modern Bangladesh E-Commerce')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @php
         $gaId = ($storeSettings['ga_enabled'] ?? '0') === '1'
@@ -85,7 +85,7 @@
 
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
                     <div>
-                        <span class="block text-lg font-extrabold tracking-tight text-slate-900 leading-none">Deshi<span class="text-emerald-700">Bazar</span></span>
+                        <span class="block text-lg font-extrabold tracking-tight text-slate-900 leading-none">Desh<span class="text-emerald-700">Bazar</span></span>
                         <span class="block text-[10px] font-semibold uppercase tracking-widest text-amber-600">Bangladesh</span>
                     </div>
                 </a>
@@ -312,7 +312,7 @@
         <div class="NavDrawer-scroller">
             <nav class="NavDrawer-sheet p-5">
                 <div class="flex items-center justify-between border-b border-emerald-800 pb-4">
-                    <span class="text-lg font-extrabold text-white">Deshi<span class="text-amber-400">Bazar</span></span>
+                    <span class="text-lg font-extrabold text-white">Desh<span class="text-amber-400">Bazar</span></span>
                     <button id="mobile-drawer-close" type="button" autofocus aria-label="Close menu"
                         class="rounded-lg bg-emerald-900 p-2 text-emerald-100 hover:bg-emerald-800">
                         ✕
@@ -408,7 +408,7 @@
             <div>
                 <div class="flex items-center gap-2.5">
                     <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-white font-black">দে</span>
-                    <span class="text-xl font-extrabold text-white">{{ $storeSettings['store_name'] ?? 'DeshiBazar' }}</span>
+                    <span class="text-xl font-extrabold text-white">{{ $storeSettings['store_name'] ?? 'DeshBazar' }}</span>
                 </div>
                 <p class="mt-4 text-sm text-emerald-200/80 leading-relaxed">
                     {{ $storeSettings['store_tagline'] ?? "Bangladesh's modern curated marketplace for authentic Dhakai crafts, smart electronics, organic food, and Savar leatherware." }}
@@ -471,7 +471,7 @@
             </div>
         </div>
         <div class="border-t border-emerald-900/80 py-5 text-center text-xs text-emerald-300/70">
-            &copy; {{ date('Y') }} {{ $storeSettings['store_name'] ?? 'DeshiBazar' }} Bangladesh. Built with Laravel {{ app()->version() }} & Tailwind CSS v4.
+            &copy; {{ date('Y') }} {{ $storeSettings['store_name'] ?? 'DeshBazar' }} Bangladesh. Built with Laravel {{ app()->version() }} & Tailwind CSS v4.
         </div>
     </footer>
 

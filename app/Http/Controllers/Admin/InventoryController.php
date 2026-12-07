@@ -117,7 +117,7 @@ class InventoryController extends Controller
     public function exportCsv(): StreamedResponse
     {
         $products = Product::with('category')->orderBy('id')->get();
-        $filename = 'deshibazar-products-import-template-'.now()->format('Ymd-His').'.csv';
+        $filename = 'deshbazar-products-import-template-'.now()->format('Ymd-His').'.csv';
 
         return response()->streamDownload(function () use ($products): void {
             $out = fopen('php://output', 'w');

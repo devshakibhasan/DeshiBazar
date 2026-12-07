@@ -13,9 +13,9 @@ use Illuminate\Support\Collection;
  */
 class CartService
 {
-    private const SESSION_KEY = 'deshibazar_cart';
+    private const SESSION_KEY = 'deshbazar_cart';
 
-    private const COUPON_KEY = 'deshibazar_coupon';
+    private const COUPON_KEY = 'deshbazar_coupon';
 
     /**
      * Build a deterministic cart key from product ID, optional variant label, and optional custom note.

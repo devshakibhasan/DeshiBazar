@@ -180,7 +180,7 @@ class ReportController extends Controller
         }
 
         $orders = $query->get();
-        $filename = 'deshibazar-sales-report-'.now()->format('Ymd-His').'.csv';
+        $filename = 'deshbazar-sales-report-'.now()->format('Ymd-His').'.csv';
 
         return response()->streamDownload(function () use ($orders): void {
             $out = fopen('php://output', 'w');
@@ -213,7 +213,7 @@ class ReportController extends Controller
     public function exportProducts(): StreamedResponse
     {
         $products = Product::with('category')->orderBy('id')->get();
-        $filename = 'deshibazar-products-report-'.now()->format('Ymd-His').'.csv';
+        $filename = 'deshbazar-products-report-'.now()->format('Ymd-His').'.csv';
 
         return response()->streamDownload(function () use ($products): void {
             $out = fopen('php://output', 'w');

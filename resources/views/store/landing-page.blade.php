@@ -1,6 +1,6 @@
 @extends('layouts.store')
 
-@section('title', $landingPage->title . ' — DeshiBazar')
+@section('title', $landingPage->title . ' — DeshBazar')
 
 @section('content')
 @php

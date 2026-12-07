@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bulk Shipping Labels &amp; Invoices — {{ $storeSettings['store_name'] ?? 'DeshiBazar' }}</title>
+    <title>Bulk Shipping Labels &amp; Invoices — {{ $storeSettings['store_name'] ?? 'DeshBazar' }}</title>
     <style>
         body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 16px; background: #f8fafc; color: #0f172a; }
         .toolbar { max-width: 1000px; margin: 0 auto 16px; display: flex; justify-content: space-between; align-items: center; }
@@ -34,7 +34,7 @@
             <div class="label-card">
                 <div class="header">
                     <div>
-                        <strong style="font-size: 15px;">{{ $storeSettings['store_name'] ?? 'DeshiBazar' }}</strong><br>
+                        <strong style="font-size: 15px;">{{ $storeSettings['store_name'] ?? 'DeshBazar' }}</strong><br>
                         <span style="font-size: 11px; color: #475569;">{{ $storeSettings['support_phone'] ?? '' }} &bull; {{ $storeSettings['store_address'] ?? '' }}</span>
                     </div>
                     <div style="text-align: right;">

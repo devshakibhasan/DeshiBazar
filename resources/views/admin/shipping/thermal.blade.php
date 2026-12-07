@@ -21,7 +21,7 @@
     <button type="button" class="print-btn" onclick="window.print()">🧾 Print 80mm Thermal Receipt</button>
 
     <div class="center">
-        <div class="bold" style="font-size: 15px;">{{ $storeSettings['store_name'] ?? 'DeshiBazar' }}</div>
+        <div class="bold" style="font-size: 15px;">{{ $storeSettings['store_name'] ?? 'DeshBazar' }}</div>
         <div style="font-size: 11px;">{{ $storeSettings['store_address'] ?? 'Dhaka, Bangladesh' }}</div>
         <div style="font-size: 11px;">Tel: {{ $storeSettings['support_phone'] ?? '' }}</div>
         @if(!empty($storeSettings['vat_bin']))
@@ -70,7 +70,7 @@
     <div class="hr"></div>
     <div class="center" style="font-size: 10px;">
         Payment: {{ strtoupper($order->payment_method) }} ({{ strtoupper($order->payment_status) }})<br>
-        {{ $storeSettings['invoice_footer_terms'] ?? 'Thank you for shopping with DeshiBazar!' }}
+        {{ $storeSettings['invoice_footer_terms'] ?? 'Thank you for shopping with DeshBazar!' }}
     </div>
 </body>
 </html>

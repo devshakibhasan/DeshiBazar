@@ -1,6 +1,6 @@
 @extends('layouts.store')
 
-@section('title', 'DeshiBazar — Modern Bangladesh E-Commerce Store')
+@section('title', 'DeshBazar — Modern Bangladesh E-Commerce Store')
 
 @section('content')
     {{-- Hero (dynamic slider + floating showcase cards) --}}

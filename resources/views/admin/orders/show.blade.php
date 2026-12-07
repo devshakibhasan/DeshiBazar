@@ -10,10 +10,10 @@
                 <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
                     <div class="flex items-start gap-3">
                         @if(!empty($storeSettings['invoice_logo']))
-                            <img src="{{ $storeSettings['invoice_logo'] }}" alt="{{ $storeSettings['store_name'] ?? 'DeshiBazar' }}" class="h-11 w-auto rounded-lg object-contain border border-slate-200 p-1 bg-white">
+                            <img src="{{ $storeSettings['invoice_logo'] }}" alt="{{ $storeSettings['store_name'] ?? 'DeshBazar' }}" class="h-11 w-auto rounded-lg object-contain border border-slate-200 p-1 bg-white">
                         @endif
                         <div>
-                            <p class="text-sm font-black text-emerald-900">{{ $storeSettings['store_name'] ?? 'DeshiBazar' }}</p>
+                            <p class="text-sm font-black text-emerald-900">{{ $storeSettings['store_name'] ?? 'DeshBazar' }}</p>
                             <p class="text-xs text-slate-500">{{ $storeSettings['store_address'] ?? 'Dhaka, Bangladesh' }} &bull; {{ $storeSettings['support_phone'] ?? '' }}</p>
                             @if(!empty($storeSettings['vat_bin']))
                                 <p class="text-[11px] font-semibold text-slate-600">VAT / BIN: {{ $storeSettings['vat_bin'] }}</p>

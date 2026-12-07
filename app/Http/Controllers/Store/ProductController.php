@@ -76,10 +76,10 @@ class ProductController extends Controller
         $product->increment('views_count');
 
         $recentIds = array_values(array_filter(
-            array_map('intval', (array) session()->get('deshibazar_recently_viewed', [])),
+            array_map('intval', (array) session()->get('deshbazar_recently_viewed', [])),
             fn (int $id): bool => $id !== $product->id
         ));
-        session()->put('deshibazar_recently_viewed', array_slice([$product->id, ...$recentIds], 0, 6));
+        session()->put('deshbazar_recently_viewed', array_slice([$product->id, ...$recentIds], 0, 6));
 
         $recentlyViewed = $recentIds !== []
             ? Product::with('category')->visibleInCatalog()->whereIn('id', array_slice($recentIds, 0, 4))->get()

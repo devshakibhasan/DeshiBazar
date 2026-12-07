@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
             cartDrawerItems.innerHTML = `
                 <div class="flex flex-col items-center justify-center py-14 text-center">
                     <div class="mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-3xl">🛒</div>
-                    <p class="font-semibold text-slate-800">Your DeshiBazar cart is empty</p>
+                    <p class="font-semibold text-slate-800">Your DeshBazar cart is empty</p>
                     <p class="mt-1 text-sm text-slate-500">Explore Jamdani, Gadgets, Organic Honey & more.</p>
                 </div>`;
             return;

@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $admin = User::updateOrCreate(
-            ['email' => 'admin@deshibazar.com'],
+            ['email' => 'admin@deshbazar.com'],
             [
                 'name' => 'Tariqul Islam (Admin)',
                 'phone' => '01711000001',
@@ -31,7 +31,7 @@ class DatabaseSeeder extends Seeder
         );
 
         $customer = User::updateOrCreate(
-            ['email' => 'customer@deshibazar.com'],
+            ['email' => 'customer@deshbazar.com'],
             [
                 'name' => 'Nusrat Jahan',
                 'phone' => '01819000002',
